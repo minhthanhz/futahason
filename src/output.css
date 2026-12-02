@@ -6673,3 +6673,18 @@ button, input, select {
     }
   }
 }
+.feature-showcase__grid > .feature-card {
+  padding: 0;
+}
+.feature-showcase__grid .feature-card__media {
+  box-sizing: border-box;
+  border: 1px solid #fff;
+}
+@media (hover: hover) {
+  .feature-showcase__grid .feature-card__media img {
+    transition: transform .35s ease;
+  }
+  .feature-showcase__grid .feature-card:hover .feature-card__media img {
+    transform: scale(1.035);
+  }
+}

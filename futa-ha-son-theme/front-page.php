@@ -29,10 +29,10 @@
             <nav class="main-nav" id="main-nav" aria-label="Điều hướng chính">
                 <a href="#trang-chu">Trang chủ</a>
                 <a href="<?php echo esc_url( home_url('/dat-ve-xe-truc-tuyen/') ); ?>">Đặt vé</a>
-                <a href="#van-phong">Văn phòng</a>
+                <a href="<?php echo esc_url( home_url('/van-phong/') ); ?>">Văn phòng</a>
                 <a href="<?php echo esc_url( home_url('/hoa-don/') ); ?>">Hóa đơn</a>
-                <a href="#gioi-thieu">Giới thiệu</a>
-                <a href="#lien-he">Liên hệ</a>
+                <a href="<?php echo esc_url( home_url('/gioi-thieu/') ); ?>">Giới thiệu</a>
+                <a href="<?php echo esc_url( home_url('/lien-he/') ); ?>">Liên hệ</a>
             </nav>
             <a class="header-cta" href="tel:0941859966">Đặt vé ngay</a>
             <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Mở menu">
@@ -417,7 +417,7 @@
             </nav>
             <nav class="site-footer__links" aria-label="Về chúng tôi">
                 <h2>Về Chúng Tôi</h2>
-                <a href="#hero-title">Giới thiệu</a>
+                <a href="<?php echo esc_url( home_url('/gioi-thieu/') ); ?>">Giới thiệu</a>
                 <a href="#lien-he">Liên hệ hợp tác</a>
                 <a href="#hanh-trinh">Tuyến đường</a>
                 <a href="#faq-title">FAQs</a>

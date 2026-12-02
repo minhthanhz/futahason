@@ -120,7 +120,26 @@
         .office-location-card__copy strong { display: block; color: #263345; font-size: 15px; }
         .office-location-card__copy small { display: block; margin-top: 6px; color: #68778a; font-size: 13px; line-height: 1.45; }
         .office-location-card__contact { display: inline-flex; min-width: 80px; min-height: 40px; flex: 0 0 auto; align-items: center; justify-content: center; padding: 0 14px; border-radius: 10px; background: #f47a18; color: #fff; font-size: 13px; font-weight: 700; text-decoration: none; }
+        button.office-location-card__contact { border: 0; cursor: pointer; font-family: inherit; }
         .office-location-card__contact:hover { background: #e8520c; }
+        .office-contact-modal[hidden] { display: none !important; }
+        .office-contact-modal { position: fixed; z-index: 2147483647; inset: 0; display: grid; place-items: center; padding: 24px; background: rgba(27,35,45,.58); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+        .office-contact-modal__dialog { position: relative; width: min(680px,100%); padding: 26px; border: 1px solid #f4d8c7; border-radius: 24px; background: linear-gradient(140deg,#fff 0%,#fffaf5 100%); box-shadow: 0 24px 70px rgba(22,29,38,.28); font-family: 'Inter Tight',sans-serif; }
+        .office-contact-modal__close { position: absolute; top: -16px; right: -16px; display: grid; width: 50px; height: 50px; place-items: center; border: 1px solid #e6e9ed; border-radius: 50%; background: #fff; color: #68778a; cursor: pointer; font: 700 28px/1 Arial,sans-serif; box-shadow: 0 4px 14px rgba(20,30,40,.12); }
+        .office-contact-modal__list { display: grid; gap: 14px; }
+        .office-contact-modal__item { display: grid; min-height: 94px; grid-template-columns: 58px minmax(0,1fr) 20px; align-items: center; gap: 16px; padding: 14px 20px; border: 1px solid #ffdfcc; border-radius: 19px; background: rgba(255,255,255,.96); color: #5c3922; text-decoration: none; }
+        .office-contact-modal__icon { display: grid; width: 56px; height: 56px; place-items: center; border-radius: 50%; background: #e8520c; color: #fff; }
+        .office-contact-modal__icon svg { width: 34px; height: 34px; fill: none; stroke: currentColor; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
+        .office-contact-modal__zalo { display: block; width: 56px; height: 56px; object-fit: contain; }
+        .office-contact-modal__label { display: block; margin-bottom: 4px; color: #7b807d; font-size: 16px; }
+        .office-contact-modal__value { display: block; color: #633c20; font-size: 24px; font-weight: 700; line-height: 1.2; }
+        .office-contact-modal__value--phone { color: #e8520c; }
+        .office-contact-modal__arrow { color: #a0aaa7; font: 700 27px/1 Arial,sans-serif; }
+        .office-contact-modal__status { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 24px; padding-top: 20px; border-top: 1px dashed #ffd7bf; color: #7b807d; font-size: 15px; }
+        .office-contact-modal__status span { display: inline-flex; align-items: center; gap: 7px; }
+        .office-contact-modal__status i { width: 12px; height: 12px; border-radius: 50%; background: #57c96d; box-shadow: 0 0 0 5px #e8f7e9; }
+        .office-contact-modal__status strong { color: #3f3027; }
+        @media(max-width:560px) { .office-contact-modal { padding: 18px; } .office-contact-modal__dialog { padding: 22px 14px 16px; border-radius: 20px; } .office-contact-modal__close { top: -13px; right: -8px; width: 44px; height: 44px; font-size: 25px; } .office-contact-modal__list { gap: 10px; } .office-contact-modal__item { min-height: 82px; grid-template-columns: 48px minmax(0,1fr) 14px; gap: 10px; padding: 12px; border-radius: 15px; } .office-contact-modal__icon,.office-contact-modal__zalo { width: 46px; height: 46px; } .office-contact-modal__icon svg { width: 28px; height: 28px; } .office-contact-modal__label { font-size: 13px; } .office-contact-modal__value { font-size: 19px; } .office-contact-modal__status { margin-top: 18px; padding-top: 15px; font-size: 12px; } }
         @media(max-width:650px) { .office-city-nav { gap: 7px; margin-bottom: 22px; } .office-city-nav a { min-height: 36px; padding: 0 12px; font-size: 12px; } .office-location-group { margin-bottom: 22px; } .office-location-group h2 { font-size: 18px; } .office-location-grid { grid-template-columns: 1fr; gap: 9px; } .office-location-card { min-height: 84px; padding: 13px; } .office-location-card__copy strong { font-size: 14px; } .office-location-card__copy small { font-size: 12px; } .office-location-card__contact { min-width: 72px; min-height: 37px; padding: 0 11px; font-size: 12px; } }
     </style>
 </head>
@@ -159,48 +178,60 @@
         </nav>
         <div class="office-locations">
             <section class="office-location-group" id="van-phong-ha-noi"><h2>Văn Phòng FUTA Hà Sơn Tại Hà Nội</h2><div class="office-location-grid">
-                <article class="office-location-card"><div class="office-location-card__copy"><strong>Bến Xe Mỹ Đình</strong><small>20 Phạm Hùng, Mỹ Đình 2, Nam Từ Liêm</small></div><a class="office-location-card__contact" href="tel:1900575725">Liên Hệ</a></article>
-                <article class="office-location-card"><div class="office-location-card__copy"><strong>Bến Xe Nước Ngầm</strong><small>1 Ngọc Hồi, Hoàng Liệt, Hoàng Mai</small></div><a class="office-location-card__contact" href="tel:1900575725">Liên Hệ</a></article>
-                <article class="office-location-card"><div class="office-location-card__copy"><strong>Bến Xe Gia Lâm</strong><small>70 Ngô Gia Khảm, Ngọc Lâm, Long Biên</small></div><a class="office-location-card__contact" href="tel:1900575725">Liên Hệ</a></article>
-                <article class="office-location-card"><div class="office-location-card__copy"><strong>Bến Xe Giáp Bát</strong><small>KM6 Giải Phóng, Giáp Bát, Hoàng Mai</small></div><a class="office-location-card__contact" href="tel:1900575725">Liên Hệ</a></article>
-                <article class="office-location-card"><div class="office-location-card__copy"><strong>Văn Phòng Kim Anh</strong><small>Thôn Thạch Lỗi, xã Thanh Xuân, Sóc Sơn</small></div><a class="office-location-card__contact" href="tel:1900575725">Liên Hệ</a></article>
-                <article class="office-location-card"><div class="office-location-card__copy"><strong>Văn Phòng Yên Nghĩa</strong><small>Khu A, khu DV Do Lộ, Yên Nghĩa, Hà Đông</small></div><a class="office-location-card__contact" href="tel:1900575725">Liên Hệ</a></article>
-                <article class="office-location-card"><div class="office-location-card__copy"><strong>Văn Phòng Giải Phóng</strong><small>679 Giải Phóng, Giáp Bát, Hoàng Mai</small></div><a class="office-location-card__contact" href="tel:1900575725">Liên Hệ</a></article>
-                <article class="office-location-card"><div class="office-location-card__copy"><strong>Văn Phòng Trần Nhật Duật</strong><small>78 Trần Nhật Duật, Đồng Xuân, Hoàn Kiếm</small></div><a class="office-location-card__contact" href="tel:1900575725">Liên Hệ</a></article>
-                <article class="office-location-card"><div class="office-location-card__copy"><strong>Văn Phòng Nguyễn Hoàng</strong><small>270 Nguyễn Hoàng, Mỹ Đình 2, Nam Từ Liêm</small></div><a class="office-location-card__contact" href="tel:1900575725">Liên Hệ</a></article>
-                <article class="office-location-card"><div class="office-location-card__copy"><strong>Văn Phòng Sơn Tây</strong><small>51 Tùng Thiện, Phường Tùng Thiện</small></div><a class="office-location-card__contact" href="tel:1900575725">Liên Hệ</a></article>
+                <article class="office-location-card"><div class="office-location-card__copy"><strong>Bến Xe Mỹ Đình</strong><small>20 Phạm Hùng, Mỹ Đình 2, Nam Từ Liêm</small></div><button class="office-location-card__contact" type="button">Liên Hệ</button></article>
+                <article class="office-location-card"><div class="office-location-card__copy"><strong>Bến Xe Nước Ngầm</strong><small>1 Ngọc Hồi, Hoàng Liệt, Hoàng Mai</small></div><button class="office-location-card__contact" type="button">Liên Hệ</button></article>
+                <article class="office-location-card"><div class="office-location-card__copy"><strong>Bến Xe Gia Lâm</strong><small>70 Ngô Gia Khảm, Ngọc Lâm, Long Biên</small></div><button class="office-location-card__contact" type="button">Liên Hệ</button></article>
+                <article class="office-location-card"><div class="office-location-card__copy"><strong>Bến Xe Giáp Bát</strong><small>KM6 Giải Phóng, Giáp Bát, Hoàng Mai</small></div><button class="office-location-card__contact" type="button">Liên Hệ</button></article>
+                <article class="office-location-card"><div class="office-location-card__copy"><strong>Văn Phòng Kim Anh</strong><small>Thôn Thạch Lỗi, xã Thanh Xuân, Sóc Sơn</small></div><button class="office-location-card__contact" type="button">Liên Hệ</button></article>
+                <article class="office-location-card"><div class="office-location-card__copy"><strong>Văn Phòng Yên Nghĩa</strong><small>Khu A, khu DV Do Lộ, Yên Nghĩa, Hà Đông</small></div><button class="office-location-card__contact" type="button">Liên Hệ</button></article>
+                <article class="office-location-card"><div class="office-location-card__copy"><strong>Văn Phòng Giải Phóng</strong><small>679 Giải Phóng, Giáp Bát, Hoàng Mai</small></div><button class="office-location-card__contact" type="button">Liên Hệ</button></article>
+                <article class="office-location-card"><div class="office-location-card__copy"><strong>Văn Phòng Trần Nhật Duật</strong><small>78 Trần Nhật Duật, Đồng Xuân, Hoàn Kiếm</small></div><button class="office-location-card__contact" type="button">Liên Hệ</button></article>
+                <article class="office-location-card"><div class="office-location-card__copy"><strong>Văn Phòng Nguyễn Hoàng</strong><small>270 Nguyễn Hoàng, Mỹ Đình 2, Nam Từ Liêm</small></div><button class="office-location-card__contact" type="button">Liên Hệ</button></article>
+                <article class="office-location-card"><div class="office-location-card__copy"><strong>Văn Phòng Sơn Tây</strong><small>51 Tùng Thiện, Phường Tùng Thiện</small></div><button class="office-location-card__contact" type="button">Liên Hệ</button></article>
             </div></section>
             <section class="office-location-group" id="van-phong-lao-cai"><h2>Văn Phòng FUTA Hà Sơn Tại Lào Cai</h2><div class="office-location-grid">
-                <article class="office-location-card"><div class="office-location-card__copy"><strong>Bến Xe Trung Tâm Lào Cai</strong><small>Tổ 13, Phường Cam Đường</small></div><a class="office-location-card__contact" href="tel:1900575725">Liên Hệ</a></article>
-                <article class="office-location-card"><div class="office-location-card__copy"><strong>Văn Phòng Nguyễn Huệ</strong><small>025 Nguyễn Huệ, Phường Lào Cai</small></div><a class="office-location-card__contact" href="tel:1900575725">Liên Hệ</a></article>
-                <article class="office-location-card"><div class="office-location-card__copy"><strong>Văn Phòng An Dương Vương</strong><small>016 An Dương Vương, Phường Cốc Lếu</small></div><a class="office-location-card__contact" href="tel:1900575725">Liên Hệ</a></article>
-                <article class="office-location-card"><div class="office-location-card__copy"><strong>Văn Phòng Phan Đình Phùng</strong><small>062 Phan Đình Phùng, Phường Phố Mới</small></div><a class="office-location-card__contact" href="tel:1900575725">Liên Hệ</a></article>
-                <article class="office-location-card"><div class="office-location-card__copy"><strong>Bến Xe Sapa</strong><small>Phường Sapa, Thị Xã Sapa</small></div><a class="office-location-card__contact" href="tel:1900575725">Liên Hệ</a></article>
-                <article class="office-location-card"><div class="office-location-card__copy"><strong>Văn Phòng Bắc Hà</strong><small>BX Bắc Hà, Thị Trấn Bắc Hà</small></div><a class="office-location-card__contact" href="tel:1900575725">Liên Hệ</a></article>
-                <article class="office-location-card"><div class="office-location-card__copy"><strong>Văn Phòng Bảo Hà</strong><small>Thôn Ngầm Thìn, Xã Tân Thượng, Văn Bàn</small></div><a class="office-location-card__contact" href="tel:1900575725">Liên Hệ</a></article>
-                <article class="office-location-card"><div class="office-location-card__copy"><strong>Văn Phòng Bảo Yên</strong><small>67 Võ Nguyên Giáp, Bảo Yên</small></div><a class="office-location-card__contact" href="tel:1900575725">Liên Hệ</a></article>
+                <article class="office-location-card"><div class="office-location-card__copy"><strong>Bến Xe Trung Tâm Lào Cai</strong><small>Tổ 13, Phường Cam Đường</small></div><button class="office-location-card__contact" type="button">Liên Hệ</button></article>
+                <article class="office-location-card"><div class="office-location-card__copy"><strong>Văn Phòng Nguyễn Huệ</strong><small>025 Nguyễn Huệ, Phường Lào Cai</small></div><button class="office-location-card__contact" type="button">Liên Hệ</button></article>
+                <article class="office-location-card"><div class="office-location-card__copy"><strong>Văn Phòng An Dương Vương</strong><small>016 An Dương Vương, Phường Cốc Lếu</small></div><button class="office-location-card__contact" type="button">Liên Hệ</button></article>
+                <article class="office-location-card"><div class="office-location-card__copy"><strong>Văn Phòng Phan Đình Phùng</strong><small>062 Phan Đình Phùng, Phường Phố Mới</small></div><button class="office-location-card__contact" type="button">Liên Hệ</button></article>
+                <article class="office-location-card"><div class="office-location-card__copy"><strong>Bến Xe Sapa</strong><small>Phường Sapa, Thị Xã Sapa</small></div><button class="office-location-card__contact" type="button">Liên Hệ</button></article>
+                <article class="office-location-card"><div class="office-location-card__copy"><strong>Văn Phòng Bắc Hà</strong><small>BX Bắc Hà, Thị Trấn Bắc Hà</small></div><button class="office-location-card__contact" type="button">Liên Hệ</button></article>
+                <article class="office-location-card"><div class="office-location-card__copy"><strong>Văn Phòng Bảo Hà</strong><small>Thôn Ngầm Thìn, Xã Tân Thượng, Văn Bàn</small></div><button class="office-location-card__contact" type="button">Liên Hệ</button></article>
+                <article class="office-location-card"><div class="office-location-card__copy"><strong>Văn Phòng Bảo Yên</strong><small>67 Võ Nguyên Giáp, Bảo Yên</small></div><button class="office-location-card__contact" type="button">Liên Hệ</button></article>
             </div></section>
             <section class="office-location-group" id="van-phong-nghe-an"><h2>Văn Phòng FUTA Hà Sơn Tại Nghệ An</h2><div class="office-location-grid">
-                <article class="office-location-card"><div class="office-location-card__copy"><strong>Bến Xe Bắc Vinh</strong><small>Thăng Long, Nghi Kim</small></div><a class="office-location-card__contact" href="tel:1900575725">Liên Hệ</a></article>
-                <article class="office-location-card"><div class="office-location-card__copy"><strong>Văn Phòng Lê Lợi</strong><small>77 Lê Lợi, TP Vinh</small></div><a class="office-location-card__contact" href="tel:1900575725">Liên Hệ</a></article>
-                <article class="office-location-card"><div class="office-location-card__copy"><strong>Văn Phòng Diễn Châu</strong><small>Xóm Mai Thành, TT Diễn Thành, Diễn Châu</small></div><a class="office-location-card__contact" href="tel:1900575725">Liên Hệ</a></article>
+                <article class="office-location-card"><div class="office-location-card__copy"><strong>Bến Xe Bắc Vinh</strong><small>Thăng Long, Nghi Kim</small></div><button class="office-location-card__contact" type="button">Liên Hệ</button></article>
+                <article class="office-location-card"><div class="office-location-card__copy"><strong>Văn Phòng Lê Lợi</strong><small>77 Lê Lợi, TP Vinh</small></div><button class="office-location-card__contact" type="button">Liên Hệ</button></article>
+                <article class="office-location-card"><div class="office-location-card__copy"><strong>Văn Phòng Diễn Châu</strong><small>Xóm Mai Thành, TT Diễn Thành, Diễn Châu</small></div><button class="office-location-card__contact" type="button">Liên Hệ</button></article>
             </div></section>
             <section class="office-location-group" id="van-phong-thai-nguyen"><h2>Văn Phòng FUTA Hà Sơn Tại Thái Nguyên</h2><div class="office-location-grid">
-                <article class="office-location-card"><div class="office-location-card__copy"><strong>Văn Phòng Bến Xe Thái Nguyên</strong><small>Ngõ 398 Thống Nhất, Phường Đồng Quang</small></div><a class="office-location-card__contact" href="tel:1900575725">Liên Hệ</a></article>
+                <article class="office-location-card"><div class="office-location-card__copy"><strong>Văn Phòng Bến Xe Thái Nguyên</strong><small>Ngõ 398 Thống Nhất, Phường Đồng Quang</small></div><button class="office-location-card__contact" type="button">Liên Hệ</button></article>
             </div></section>
             <section class="office-location-group" id="van-phong-ninh-binh"><h2>Văn Phòng FUTA Hà Sơn Tại Ninh Bình</h2><div class="office-location-grid">
-                <article class="office-location-card"><div class="office-location-card__copy"><strong>Bến Xe Ninh Bình</strong><small>20 Lê Đại Hành, Vân Gia</small></div><a class="office-location-card__contact" href="tel:1900575725">Liên Hệ</a></article>
+                <article class="office-location-card"><div class="office-location-card__copy"><strong>Bến Xe Ninh Bình</strong><small>20 Lê Đại Hành, Vân Gia</small></div><button class="office-location-card__contact" type="button">Liên Hệ</button></article>
             </div></section>
             <section class="office-location-group" id="van-phong-da-nang"><h2>Văn Phòng FUTA Hà Sơn Tại Đà Nẵng</h2><div class="office-location-grid">
-                <article class="office-location-card"><div class="office-location-card__copy"><strong>Văn Phòng Đà Nẵng</strong><small>92 Nam Trân, Hòa Khánh</small></div><a class="office-location-card__contact" href="tel:1900575725">Liên Hệ</a></article>
+                <article class="office-location-card"><div class="office-location-card__copy"><strong>Văn Phòng Đà Nẵng</strong><small>92 Nam Trân, Hòa Khánh</small></div><button class="office-location-card__contact" type="button">Liên Hệ</button></article>
             </div></section>
             <section class="office-location-group" id="van-phong-bac-giang"><h2>Văn Phòng FUTA Hà Sơn Tại Bắc Giang</h2><div class="office-location-grid">
-                <article class="office-location-card"><div class="office-location-card__copy"><strong>Văn Phòng Bắc Giang</strong><small>101D BX Bắc Giang – 482 Xương Giang</small></div><a class="office-location-card__contact" href="tel:1900575725">Liên Hệ</a></article>
+                <article class="office-location-card"><div class="office-location-card__copy"><strong>Văn Phòng Bắc Giang</strong><small>101D BX Bắc Giang – 482 Xương Giang</small></div><button class="office-location-card__contact" type="button">Liên Hệ</button></article>
             </div></section>
         </div>
         <div hidden id="booking-page-departures"></div><div hidden id="booking-page-arrivals"></div>
     </main>
 
+    <div class="office-contact-modal" id="office-contact-modal" hidden>
+        <section class="office-contact-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="office-contact-modal-title">
+            <h2 id="office-contact-modal-title" hidden>Thông tin liên hệ</h2>
+            <button class="office-contact-modal__close" type="button" aria-label="Đóng bảng liên hệ">×</button>
+            <div class="office-contact-modal__list">
+                <a class="office-contact-modal__item" href="tel:1900575725"><span class="office-contact-modal__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.8 19.8 0 0 1 3.08 5.18 2 2 0 0 1 5.06 3h3a2 2 0 0 1 2 1.72l.45 3.15a2 2 0 0 1-.57 1.7L8.1 11.42a16 16 0 0 0 4.48 4.48l1.85-1.84a2 2 0 0 1 1.7-.57l3.15.45a2 2 0 0 1 1.72 1.98Z"/></svg></span><span><span class="office-contact-modal__label">Tổng Đài Đặt Vé 24/7</span><strong class="office-contact-modal__value office-contact-modal__value--phone">1900 57 57 25</strong></span><span class="office-contact-modal__arrow" aria-hidden="true">›</span></a>
+                <a class="office-contact-modal__item" href="https://zalo.me/436222969140738015" target="_blank" rel="noopener noreferrer"><img class="office-contact-modal__zalo" src="<?php echo esc_url( get_template_directory_uri() . '/assets/img/Logo-Zalo.png' ); ?>" alt=""><strong class="office-contact-modal__value">Zalo Chat Hỗ Trợ</strong><span class="office-contact-modal__arrow" aria-hidden="true">›</span></a>
+                <a class="office-contact-modal__item" href="tel:19006776"><span class="office-contact-modal__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.8 19.8 0 0 1 3.08 5.18 2 2 0 0 1 5.06 3h3a2 2 0 0 1 2 1.72l.45 3.15a2 2 0 0 1-.57 1.7L8.1 11.42a16 16 0 0 0 4.48 4.48l1.85-1.84a2 2 0 0 1 1.7-.57l3.15.45a2 2 0 0 1 1.72 1.98Z"/></svg></span><span><span class="office-contact-modal__label">Gửi/Nhận Hàng Hóa</span><strong class="office-contact-modal__value office-contact-modal__value--phone">1900 6776</strong></span><span class="office-contact-modal__arrow" aria-hidden="true">›</span></a>
+            </div>
+            <div class="office-contact-modal__status"><span><i aria-hidden="true"></i>Đang Hoạt Động</span><strong>Phục Vụ 24/7</strong></div>
+        </section>
+    </div>
     <footer class="site-footer" id="lien-he">
         <div class="site-footer__inner">
             <section class="site-footer__contact" aria-labelledby="footer-contact-title">
@@ -541,6 +572,21 @@
                 result.searchParams.set('ngay', date.value);
                 window.location.assign(result.href);
             });
+            const contactModal = document.querySelector('#office-contact-modal');
+            const contactClose = contactModal.querySelector('.office-contact-modal__close');
+            let lastContactTrigger = null;
+            document.querySelectorAll('.office-location-card__contact').forEach((button) => button.addEventListener('click', () => {
+                lastContactTrigger = button;
+                contactModal.hidden = false;
+                contactClose.focus();
+            }));
+            const closeContactModal = () => {
+                contactModal.hidden = true;
+                lastContactTrigger?.focus();
+            };
+            contactClose.addEventListener('click', closeContactModal);
+            contactModal.addEventListener('click', (event) => { if (event.target === contactModal) closeContactModal(); });
+            document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && !contactModal.hidden) closeContactModal(); });
             const menuButton = document.querySelector('.menu-toggle');
             const nav = document.querySelector('#main-nav');
             menuButton.addEventListener('click', () => {

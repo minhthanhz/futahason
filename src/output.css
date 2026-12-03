@@ -8,7 +8,6 @@
       "Segoe UI Symbol", "Noto Color Emoji";
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
       "Courier New", monospace;
-    --ease-out: cubic-bezier(0, 0, 0.2, 1);
     --default-transition-duration: 150ms;
     --default-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
     --default-font-family: var(--font-sans);
@@ -2147,10 +2146,28 @@ button, input, select {
   background: #fff;
   box-shadow: inset 0 1px 2px rgba(20,40,56,.07), 0 1px 0 rgba(255,255,255,.5);
 }
+.ticket-results-page #results-swap {
+  order: 3;
+}
+.ticket-results-page #results-destination-field {
+  order: 2;
+}
+.ticket-results-page #results-origin-field {
+  order: 1;
+}
+.ticket-results-page .ticket-search-summary__field--date {
+  order: 4;
+}
+.ticket-results-page .ticket-search-summary__edit {
+  order: 5;
+}
 .ticket-search-summary__field > div {
   display: grid;
   min-width: 0;
   gap: 3px;
+}
+.ticket-results-page .ticket-search-summary__field:not(.ticket-search-summary__field--date) > div {
+  flex: 1;
 }
 .ticket-search-summary__select {
   display: flex;
@@ -2173,6 +2190,9 @@ button, input, select {
   display: grid;
   min-width: 0;
   gap: 3px;
+}
+.ticket-results-page .ticket-search-summary__field--date > span:last-child {
+  flex: 1;
 }
 .ticket-search-summary__field--date input {
   width: 100%;
@@ -2209,6 +2229,9 @@ button, input, select {
 .ticket-search-summary__field small {
   color: #89939c;
   font-size: 9px;
+}
+.ticket-results-page .ticket-search-summary__field small {
+  display: none;
 }
 .ticket-search-summary__field strong {
   overflow: hidden;
@@ -3676,6 +3699,15 @@ button, input, select {
   border-color: #ff5a24;
   background: #fff5f0;
 }
+.booking-departure-trip.is-past {
+  border-color: #e5e2e0;
+  background: #f7f7f7;
+  opacity: .55;
+  cursor: not-allowed;
+}
+.booking-departure-trip.is-past:hover:not(.is-selected) {
+  border-color: #e5e2e0;
+}
 .booking-departure-trip__title {
   display: flex;
   min-height: 34px;
@@ -3692,6 +3724,19 @@ button, input, select {
   font-weight: 700;
   cursor: pointer;
 }
+.booking-departure-trip__time:disabled {
+  color: #888;
+  cursor: not-allowed;
+}
+.booking-departure-trip__past {
+  padding: 5px 9px;
+  border-radius: 999px;
+  background: #f2e4e4;
+  color: #b45a5a;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
 .booking-departure-trip__stops {
   padding: 6px 12px;
   border: 1px solid #ff6a36;
@@ -3702,6 +3747,9 @@ button, input, select {
   font-size: 11px;
   font-weight: 600;
   cursor: pointer;
+}
+.booking-departure-trip__stops:disabled {
+  cursor: not-allowed;
 }
 .booking-departure-trip__fare {
   display: flex;
@@ -5347,6 +5395,9 @@ button, input, select {
   .ticket-search-summary__field {
     gap: 6px;
     padding: 6px;
+  }
+  .ticket-results-page #results-origin-field, .ticket-results-page #results-swap, .ticket-results-page #results-destination-field, .ticket-results-page .ticket-search-summary__field--date, .ticket-results-page .ticket-search-summary__edit {
+    order: initial;
   }
   .ticket-search-summary__field--date {
     grid-column: 1 / 3;

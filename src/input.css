@@ -290,13 +290,21 @@ button, input, select { font: inherit; }
 .ticket-results-top { padding: 10px 24px 18px; background: #e8520c; }
 .ticket-search-summary { display: flex; width: min(1020px, 100%); min-height: 78px; align-items: center; gap: 12px; margin: 0 auto; padding: 10px 12px; border: 1px solid rgba(255,255,255,.82); border-radius: 26px; background: linear-gradient(120deg, rgba(255,255,255,.76), rgba(255,247,239,.72)); box-shadow: inset 0 1px 1px rgba(255,255,255,.72), 0 5px 18px rgba(89,43,19,.12); backdrop-filter: blur(16px) saturate(145%); -webkit-backdrop-filter: blur(16px) saturate(145%); }
 .ticket-search-summary__field { display: flex; min-width: 0; flex: 1; align-items: center; gap: 10px; padding: 9px 12px; border: 1px solid rgba(201,211,220,.8); border-radius: 999px; background: #fff; box-shadow: inset 0 1px 2px rgba(20,40,56,.07), 0 1px 0 rgba(255,255,255,.5); }
+.ticket-results-page #results-swap { order: 3; }
+.ticket-results-page #results-destination-field { order: 2; }
+.ticket-results-page #results-origin-field { order: 1; }
+.ticket-results-page .ticket-search-summary__field--date { order: 4; }
+.ticket-results-page .ticket-search-summary__edit { order: 5; }
 .ticket-search-summary__field > div { display: grid; min-width: 0; gap: 3px; }
+.ticket-results-page .ticket-search-summary__field:not(.ticket-search-summary__field--date) > div { flex: 1; }
 .ticket-search-summary__select { display: flex; width: 100%; min-width: 0; align-items: center; justify-content: space-between; gap: 6px; padding: 0; border: 0; background: transparent; color: #263746; font: inherit; font-size: 13px; font-weight: 600; text-align: left; cursor: pointer; }
 .ticket-search-summary__field--date > span:last-child { display: grid; min-width: 0; gap: 3px; }
+.ticket-results-page .ticket-search-summary__field--date > span:last-child { flex: 1; }
 .ticket-search-summary__field--date input { width: 100%; min-width: 0; padding: 0; border: 0; outline: 0; background: transparent; color: #263746; font: inherit; font-size: 13px; font-weight: 600; }
 .ticket-search-summary__icon { display: grid; width: 30px; height: 30px; flex: 0 0 30px; place-items: center; border: 1px solid rgba(232,82,12,.28); border-radius: 50%; color: #e8520c; font-size: 18px; }
 .ticket-search-summary__icon svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .ticket-search-summary__field small { color: #89939c; font-size: 9px; }
+.ticket-results-page .ticket-search-summary__field small { display: none; }
 .ticket-search-summary__field strong { overflow: hidden; color: #263746; font-size: 13px; text-overflow: ellipsis; white-space: nowrap; }
 .ticket-search-summary__swap { flex: 0 0 auto; padding: 0; border: 0; background: transparent; color: #e8520c; font: inherit; font-size: 20px; cursor: pointer; }
 .ticket-search-summary__edit { display: inline-flex; min-height: 42px; align-items: center; justify-content: center; padding: 0 16px; border: 0; border-radius: 999px; background: #e8520c; color: #fff; font: inherit; font-size: 12px; font-weight: 700; text-decoration: none; white-space: nowrap; cursor: pointer; }
@@ -521,9 +529,14 @@ button, input, select { font: inherit; }
 .booking-departure-trip:focus-visible { outline: 2px solid #e8520c; outline-offset: 2px; }
 .booking-departure-trip:hover:not(.is-selected) { border-color: #ff9d78; }
 .booking-departure-trip.is-selected { border-color: #ff5a24; background: #fff5f0; }
+.booking-departure-trip.is-past { border-color: #e5e2e0; background: #f7f7f7; opacity: .55; cursor: not-allowed; }
+.booking-departure-trip.is-past:hover:not(.is-selected) { border-color: #e5e2e0; }
 .booking-departure-trip__title { display: flex; min-height: 34px; align-items: center; gap: 12px; }
 .booking-departure-trip__time { padding: 0; border: 0; background: transparent; color: #262626; font: inherit; font-size: 18px; font-weight: 700; cursor: pointer; }
+.booking-departure-trip__time:disabled { color: #888; cursor: not-allowed; }
+.booking-departure-trip__past { padding: 5px 9px; border-radius: 999px; background: #f2e4e4; color: #b45a5a; font-size: 11px; font-weight: 700; white-space: nowrap; }
 .booking-departure-trip__stops { padding: 6px 12px; border: 1px solid #ff6a36; border-radius: 999px; background: #fff; color: #e8520c; font: inherit; font-size: 11px; font-weight: 600; cursor: pointer; }
+.booking-departure-trip__stops:disabled { cursor: not-allowed; }
 .booking-departure-trip__fare { display: flex; min-height: 38px; align-items: center; gap: 12px; margin-left: auto; padding: 0 12px; border: 1px solid #e7e2df; border-radius: 13px; background: #fbfaf9; color: #e8520c; font-size: 12px; white-space: nowrap; }
 .booking-departure-trip__fare strong, .booking-departure-trip__fare b { font-weight: 700; }
 .booking-departure-trip__pickup { display: flex; align-items: center; gap: 4px; margin-top: 10px; color: #696969; font-size: 12px; }
@@ -801,6 +814,7 @@ button, input, select { font: inherit; }
   .ticket-results-top { padding: 12px; }
   .ticket-search-summary { display: grid; grid-template-columns: minmax(0, 1fr) 28px minmax(0, 1fr); gap: 7px; padding: 8px; border-radius: 17px; }
   .ticket-search-summary__field { gap: 6px; padding: 6px; }
+  .ticket-results-page #results-origin-field, .ticket-results-page #results-swap, .ticket-results-page #results-destination-field, .ticket-results-page .ticket-search-summary__field--date, .ticket-results-page .ticket-search-summary__edit { order: initial; }
   .ticket-search-summary__field--date { grid-column: 1 / 3; }
   .ticket-search-summary__edit { grid-column: 3; grid-row: 2; }
   .ticket-search-summary__icon { width: 25px; height: 25px; flex-basis: 25px; font-size: 12px; }

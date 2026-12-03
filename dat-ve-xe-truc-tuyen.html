@@ -490,7 +490,7 @@
                     message.textContent = 'Tuyến đường này hiện chưa được hỗ trợ.';
                     return;
                 }
-                const result = new URL("ket-qua.html" + slug(origin.value) + '-' + slug(destination.value), window.location.href);
+                const result = new URL('ket-qua.html', window.location.href);
                 result.searchParams.set('from', origin.value);
                 result.searchParams.set('to', destination.value);
                 result.searchParams.set('date', date.value);

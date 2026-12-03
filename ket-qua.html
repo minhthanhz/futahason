@@ -484,7 +484,7 @@
             document.querySelector('#route-schedule-summary').textContent = `Trong ngày ${dateLabel}, vui lòng liên hệ FUTA Hà Sơn để xác nhận lịch chạy và giờ khởi hành của tuyến ${routeName}.`;
             document.querySelector('#route-schedule-detail').textContent = `Quãng đường, thời gian di chuyển và giờ chạy thực tế có thể thay đổi tùy điểm đón, điểm trả và tình hình giao thông trên hành trình.`;
             document.querySelector('#route-table-route').textContent = routeName;
-            if (toRouteSlug(origin) === 'ha-noi' && toRouteSlug(destination) === 'bao-ha') {
+            if (toRouteSlug(origin) === 'ha-noi' && ['bao-ha', 'bao-yen'].includes(toRouteSlug(destination))) {
                 const baoHaPickups = [
                     ['Bến Xe Mỹ Đình', 'Số 20 Phạm Hùng, Nam Từ Liêm, Hà Nội'],
                     ['Buýt Bầu, Kim Chung', 'Thôn Bầu, Thiên Lộc, Hà Nội'],
@@ -533,6 +533,32 @@
                 document.querySelector('#route-booking-guide').hidden = false;
                 document.querySelector('#route-booking-guide-title').textContent = `Cách Đặt Vé Xe FUTA Hà Sơn Tuyến ${origin} – ${destination}`;
                 document.querySelector('#route-faq-details').hidden = false;
+                if (toRouteSlug(destination) === 'bao-yen') {
+                    document.querySelector('.ticket-type-card[data-vehicle="34"] h2').textContent = 'Limousine 34 Giường';
+                    document.querySelector('#price-34').textContent = '290.000đ';
+                    document.querySelector('#schedule-34').textContent = '3 chuyến · 08:00–23:00';
+                    document.querySelector('#route-distance').textContent = '250 Km';
+                    document.querySelector('#route-duration').textContent = '5 Tiếng';
+                    document.querySelector('#route-first').textContent = '08:00';
+                    document.querySelector('#route-last').textContent = '23:00';
+                    document.querySelector('#route-schedule-summary').innerHTML = `Trong <strong>ngày ${dateLabel}</strong>, FUTA Hà Sơn có <strong>3 chuyến</strong> từ Hà Nội đi Bảo Yên. Chuyến đầu tiên khởi hành lúc <strong>08:00</strong> và chuyến cuối cùng khởi hành lúc <strong>23:00</strong>.`;
+                    document.querySelector('#route-schedule-detail').innerHTML = 'Tuyến Hà Nội – Bảo Yên có quãng đường khoảng <strong>250 Km</strong>, thời gian di chuyển dự kiến khoảng <strong>5 Tiếng</strong>. Thời gian thực tế có thể thay đổi tùy điểm đón, điểm trả và tình hình giao thông trên hành trình.';
+                    document.querySelector('#route-fare-range').textContent = '290.000đ – 290.000đ';
+                    document.querySelector('#route-total-trips').textContent = '3 chuyến';
+                    document.querySelector('#route-fare-title').textContent = 'Giá Vé Xe FUTA Hà Sơn Từ Hà Nội Đi Bảo Yên';
+                    document.querySelector('#route-fare-description').innerHTML = `Trong <strong>ngày ${dateLabel}</strong>, giá vé xe FUTA Hà Sơn tuyến Hà Nội – Bảo Yên là <strong>290.000đ</strong>. Giá cụ thể có thể thay đổi theo chuyến và chính sách tại thời điểm đặt vé.`;
+                    document.querySelector('#route-vehicles-title').textContent = 'Các Dòng Xe FUTA Hà Sơn Chạy Tuyến Hà Nội – Bảo Yên';
+                    document.querySelector('#route-vehicles-intro').textContent = 'Dòng xe đang hiển thị cho tuyến Hà Nội – Bảo Yên:';
+                    document.querySelector('#route-vehicles-list').innerHTML = '<p><strong>Limousine 34 Giường</strong> (3 chuyến/ngày, 08:00–23:00)</p>';
+                    document.querySelector('#route-booking-guide-title').textContent = 'Cách Đặt Vé Xe FUTA Hà Sơn Tuyến Hà Nội – Bảo Yên';
+                    document.querySelector('#route-dropoff-intro').textContent = 'Danh sách các điểm trả khách của FUTA Hà Sơn tại Bảo Yên được hiển thị dưới đây. Hành khách nên kiểm tra điểm trả phù hợp trước khi hoàn tất đặt vé.';
+                    const baoYenDropoffs = [
+                        ['Trung chuyển tận nơi', ''], ['Văn Phòng 067 Võ Nguyên Giáp', 'Bảo Yên, Lào Cai'], ['Nghĩa Đô', 'Bảo Yên, Lào Cai'],
+                        ['Thị Trấn Phố Ràng', 'Bảo Yên, Lào Cai'], ['Chợ Cốc', 'QL70, Phúc Khánh, Lào Cai'],
+                        ['Ngã 3 Làng Lú', 'QL31 Long Phúc, Bảo Yên, Lào Cai'], ['Đền Bảo Hà', 'Bản Bảo Vinh, Bảo Hà, Lào Cai']
+                    ];
+                    document.querySelector('#route-dropoff-details .ticket-route-drops').innerHTML = baoYenDropoffs.map(([name, address]) => `<div>${dropIcon}<span><strong>${name}</strong>${address ? `<small>${address}</small>` : ''}</span></div>`).join('');
+                }
             } else if (toRouteSlug(origin) === 'ha-noi' && toRouteSlug(destination) === 'da-nang') {
                 document.querySelector('#price-34').textContent = '500.000đ';
                 document.querySelector('.ticket-type-card[data-vehicle="24"] .ticket-type-card__price strong').textContent = '750.000đ';
@@ -854,7 +880,7 @@
             departureTimesByVehicle['34'] = ['17:30', '17:32'];
             departureTimesByVehicle['24'] = ['19:30', '19:32'];
         }
-        const isHanoiBaoHaBookingRoute = toRouteSlug(origin) === 'ha-noi' && toRouteSlug(destination) === 'bao-ha';
+        const isHanoiBaoHaBookingRoute = toRouteSlug(origin) === 'ha-noi' && ['bao-ha', 'bao-yen'].includes(toRouteSlug(destination));
         if (isHanoiBaoHaBookingRoute) {
             departureTimesByVehicle['34'] = ['05:00', '23:00'];
             departureTimesByVehicle['24'] = [];
@@ -1106,6 +1132,10 @@
         const baoHaDropoffNames = ['Văn Phòng Bảo Hà'];
         const baoHaDropoffTimesByDeparture = new Map(['05:00', '23:00'].map((departure) => [departure, new Map(baoHaDropoffNames.map((name) => [name, '']))]));
         if (isHanoiBaoHaBookingRoute) baoHaDropoffTimesByDeparture.forEach((times, departure) => dropoffTimesByDeparture.set(departure, times));
+        if (isHanoiBaoHaBookingRoute && toRouteSlug(destination) === 'bao-yen') {
+            const baoYenDropoffNames = [...document.querySelectorAll('#route-dropoff-details .ticket-route-drops strong')].map((item) => item.textContent.trim());
+            ['05:00', '23:00'].forEach((departure) => dropoffTimesByDeparture.set(departure, new Map(baoYenDropoffNames.map((name) => [name, '']))));
+        }
         const dropoffTypeByName = new Map([
             ['Nút Giao Quỳnh Vinh', 'Dọc đường'],
             ['Nút Giao Quỳnh Mỹ, Quỳnh Lưu', 'Dọc đường'],

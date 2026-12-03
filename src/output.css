@@ -4084,11 +4084,10 @@ button, input, select {
 .booking-passenger-modal__point-option {
   display: flex;
   width: 100%;
-  height: 62px;
-  flex: 0 0 62px;
+  min-height: 62px;
+  flex: 0 0 auto;
   align-items: flex-start;
   gap: 9px;
-  overflow: hidden;
   padding: 11px 12px;
   border: 1px solid #e4e1df;
   border-radius: 14px;
@@ -4098,10 +4097,18 @@ button, input, select {
   text-align: left;
   cursor: pointer;
 }
+.booking-passenger-modal__point-option .booking-points-preview__copy {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
 .booking-passenger-modal__point-option .booking-points-preview__copy > span, .booking-passenger-modal__point-option .booking-points-preview__copy small {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow: visible;
+  text-overflow: clip;
+  white-space: normal;
+}
+.booking-passenger-modal__point-option .booking-points-preview__time {
+  display: none;
 }
 .booking-passenger-modal__point-option:hover, .booking-passenger-modal__point-option[aria-selected="true"] {
   border-color: #ff9d78;

@@ -1534,6 +1534,18 @@ button, input, select {
 .maps-contact-card__zalo-name {
   color: #e8520c !important;
 }
+.maps-contact-card__zalo-name a {
+  color: inherit;
+  text-decoration: none;
+}
+.maps-contact-card__shipping a {
+  color: inherit;
+  text-decoration: none;
+}
+.maps-contact-card__shipping a {
+  color: inherit;
+  text-decoration: none;
+}
 .office-address-card {
   display: flex;
   flex-direction: column;

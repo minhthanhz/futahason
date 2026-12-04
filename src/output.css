@@ -5182,10 +5182,15 @@ button, input, select {
     font-size: 12px;
   }
   .booking-date-modal__header .booking-rules-modal__close {
-    top: 12px;
+    top: 10px;
     right: 10px;
-    width: 32px;
-    height: 32px;
+    width: 36px;
+    height: 36px;
+  }
+  .booking-date-modal__header .booking-rules-modal__close svg {
+    width: 18px;
+    height: 18px;
+    stroke-width: 1.8;
   }
   .booking-date-modal__steps {
     gap: 6px;

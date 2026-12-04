@@ -761,7 +761,8 @@ button, input, select { font: inherit; }
   .booking-date-modal__dialog { max-height: calc(100dvh - 16px); grid-template-rows: 94px minmax(0, 1fr) 72px; border-radius: 20px; }
   .booking-date-modal__header { gap: 6px; }
   .booking-date-modal__header h2 { font-size: 12px; }
-  .booking-date-modal__header .booking-rules-modal__close { top: 12px; right: 10px; width: 32px; height: 32px; }
+  .booking-date-modal__header .booking-rules-modal__close { top: 10px; right: 10px; width: 36px; height: 36px; }
+  .booking-date-modal__header .booking-rules-modal__close svg { width: 18px; height: 18px; stroke-width: 1.8; }
   .booking-date-modal__steps { gap: 6px; }
   .booking-date-modal__steps span { width: 32px; height: 32px; font-size: 13px; }
   .booking-date-modal__steps i { width: 22px; }

@@ -2417,12 +2417,16 @@
         const isSonTaySapaBookingRoute = toRouteSlug(origin) === 'son-tay' && toRouteSlug(destination) === 'sapa';
         const isBacGiangSapaBookingRoute = toRouteSlug(origin) === 'bac-giang' && toRouteSlug(destination) === 'sapa';
         const isNgheAnHanoiBookingRoute = toRouteSlug(origin) === 'nghe-an' && toRouteSlug(destination) === 'ha-noi';
+        const isHanoiNgheAnBookingRoute = toRouteSlug(origin) === 'ha-noi' && toRouteSlug(destination) === 'nghe-an';
+        const isHanoiHueDepartureRoute = toRouteSlug(origin) === 'ha-noi' && toRouteSlug(destination) === 'hue';
+        const isHanoiDaNangDepartureRoute = toRouteSlug(origin) === 'ha-noi' && toRouteSlug(destination) === 'da-nang';
         const isNgheAnDaNangBookingRoute = toRouteSlug(origin) === 'nghe-an' && toRouteSlug(destination) === 'da-nang';
         const isHueHanoiBookingRoute = toRouteSlug(origin) === 'hue' && toRouteSlug(destination) === 'ha-noi';
         const isHueNinhBinhBookingRoute = toRouteSlug(origin) === 'hue' && toRouteSlug(destination) === 'ninh-binh';
         const isDaNangHanoiBookingRoute = toRouteSlug(origin) === 'da-nang' && toRouteSlug(destination) === 'ha-noi';
         const isDaNangNgheAnBookingRoute = toRouteSlug(origin) === 'da-nang' && toRouteSlug(destination) === 'nghe-an';
         const isDaNangNinhBinhBookingRoute = toRouteSlug(origin) === 'da-nang' && toRouteSlug(destination) === 'ninh-binh';
+        if (isHanoiNgheAnBookingRoute) departureTimesByVehicle['24'] = ['11:40', '12:45', '14:35', '22:30', '23:48'];
         if (isSonTayLaoCaiBookingRoute) {
             departureTimesByVehicle['34'] = ['07:00'];
             departureTimesByVehicle['24'] = [];
@@ -2779,24 +2783,7 @@
             let sourceItems = [...document.querySelectorAll(sourceSelector)];
             let pointTimes = new Map();
             if (kind === 'pickup') {
-                const routePickup = isLaoCaiSonTayBookingRoute ? new Map([['13:30', 'Bến Xe Trung Tâm Lào Cai']]) : (isSapaSonTayDepartureRoute || isSapaBacGiangDepartureRoute || isSapaNinhBinhDepartureRoute || isSapaThaiNguyenDepartureRoute) ? new Map([['12:00', 'Bến Xe Sapa'], ['12:30', 'Bến Xe Sapa'], ['12:45', 'Bến Xe Sapa'], ['14:00', 'Bến Xe Sapa'], ['20:00', 'Bến Xe Sapa'], ['23:00', 'Bến Xe Sapa']]) : isBacGiangSapaBookingRoute ? new Map([['13:00', 'Bến Xe Bắc Giang'], ['23:00', 'Bến Xe Bắc Giang']]) : (isSonTayLaoCaiBookingRoute || isSonTaySapaBookingRoute) ? new Map([['07:00', 'Bến Xe Sơn Tây']]) : isHanoiBaoHaRoute ? baoHaPickupByDeparture : isHanoiBaoYenRoute ? baoYenPickupByDeparture : isHanoiLaoCaiBookingRoute ? laoCaiPickupByDeparture : null;
-                const tripPickupTimes = isHanoiSapaBookingRoute && selectedDeparturePickup
-                    ? new Map([[selectedDeparturePickup, '']])
-                    : isHanoiBacHaBookingRoute
-                    ? new Map([['Bến Xe Mỹ Đình', '']])
-                    : routePickup?.has(selectedDepartureTime)
-                    ? new Map([[routePickup.get(selectedDepartureTime), '']])
-                    : (isSonTayLaoCaiBookingRoute || isLaoCaiSonTayBookingRoute || isSonTaySapaBookingRoute || isSapaSonTayPreviewRoute || isSapaBacGiangPreviewRoute || isSapaNinhBinhPreviewRoute || isSapaThaiNguyenPreviewRoute || isNinhBinhHuePreviewRoute || isNinhBinhDaNangPreviewRoute || isNinhBinhSapaPreviewRoute || isThaiNguyenSapaPreviewRoute || isBacGiangSapaBookingRoute || isNgheAnHanoiBookingRoute || isNgheAnDaNangBookingRoute || isHanoiHueBookingRoute || isHueHanoiBookingRoute || isHueNinhBinhBookingRoute || isDaNangHanoiBookingRoute || isDaNangNgheAnBookingRoute || isDaNangNinhBinhBookingRoute || isBaoHaHanoiBookingRoute || isBaoYenHanoiBookingRoute || isBacHaHanoiBookingRoute || isLaoCaiHanoiPreviewRoute || isSapaHanoiPreviewRoute || isHanoiDaNangBookingRoute || isHanoiBaoHaBookingRoute)
-                    ? new Map(sourceItems.map((item) => [item.querySelector('strong')?.textContent.trim(), '']))
-                    : pickupTimesByDeparture.get(selectedDepartureTime) || pickupTimeByName;
-                pointTimes = tripPickupTimes;
-                sourceItems = sourceItems.filter((item) => tripPickupTimes.has(item.querySelector('strong')?.textContent.trim()));
-                const pickupOrder = pickupOrderByDeparture.get(selectedDepartureTime) || ['Văn Phòng Nguyễn Hoàng', 'Bến Xe Mỹ Đình', 'Bến Xe Gia Lâm', 'Văn Phòng Trần Nhật Duật', 'Tòa Nhà Sông Đà', 'Trung Tâm Hội Nghị Quốc Gia', 'Bệnh Viện 108', 'Bệnh Viện Việt Đức', 'Công Ty Thuốc Lá Thăng Long', 'Trạm Y Tế Phường Thượng Đình', 'Công Viên Thống Nhất', 'Đại Học Y Hà Nội', 'Đại Học Kinh Tế Quốc Dân (TDN)', 'Bệnh viện Bạch Mai', 'Bệnh Viện K, Tân Triều', 'Văn Phòng Giải Phóng', 'HH2A Linh Đàm', 'Bến Xe Giáp Bát', 'Bến Xe Nước Ngầm', 'Nút Giao Vạn Điểm, Thường Tín', 'Trạm Nghỉ Con Dê Vàng'];
-                sourceItems.sort((a, b) => {
-                    const aIndex = pickupOrder.indexOf(a.querySelector('strong')?.textContent.trim());
-                    const bIndex = pickupOrder.indexOf(b.querySelector('strong')?.textContent.trim());
-                    return (aIndex < 0 ? Number.MAX_SAFE_INTEGER : aIndex) - (bIndex < 0 ? Number.MAX_SAFE_INTEGER : bIndex);
-                });
+                pointTimes = new Map(sourceItems.map((item) => [item.querySelector('strong')?.textContent.trim(), '']));
             } else {
                 const tripDropoffTimes = (isSonTayLaoCaiBookingRoute || isLaoCaiSonTayBookingRoute || isSonTaySapaBookingRoute || isSapaSonTayPreviewRoute || isSapaBacGiangPreviewRoute || isSapaNinhBinhPreviewRoute || isSapaThaiNguyenPreviewRoute || isNinhBinhHuePreviewRoute || isNinhBinhDaNangPreviewRoute || isNinhBinhSapaPreviewRoute || isThaiNguyenSapaPreviewRoute || isBacGiangSapaBookingRoute || isNgheAnHanoiBookingRoute || isNgheAnDaNangBookingRoute || isHanoiHueBookingRoute || isHueNinhBinhBookingRoute || isDaNangHanoiBookingRoute || isDaNangNgheAnBookingRoute || isDaNangNinhBinhBookingRoute || isBaoHaHanoiBookingRoute || isBaoYenHanoiBookingRoute || isBacHaHanoiBookingRoute || isLaoCaiHanoiPreviewRoute || isSapaHanoiPreviewRoute || isHanoiBacHaBookingRoute || isHanoiLaoCaiBookingRoute || isHanoiSapaBookingRoute)
                     ? new Map(sourceItems.map((item) => [item.querySelector('strong')?.textContent.trim(), '']))
@@ -2895,6 +2882,9 @@
             }
         };
         const pickupForDeparture = (vehicle, time, index) => {
+            if (isHanoiNgheAnBookingRoute) return 'Bến Xe Nước Ngầm';
+            if (isHanoiHueDepartureRoute) return 'Bến Xe Giáp Bát';
+            if (isHanoiDaNangDepartureRoute) return 'Bến Xe Giáp Bát';
             if (isLaoCaiSonTayBookingRoute) return 'Bến Xe Trung Tâm Lào Cai';
             if (isSapaSonTayDepartureRoute) return 'Bến Xe Sapa';
             if (isSapaBacGiangDepartureRoute) return 'Bến Xe Sapa';
@@ -2991,12 +2981,18 @@
                 });
                 const fareTag = document.createElement('span');
                 fareTag.className = 'booking-departure-trip__fare';
-                fareTag.innerHTML = (isHueHanoiBookingRoute || isHueNinhBinhBookingRoute || isDaNangHanoiBookingRoute || isDaNangNinhBinhBookingRoute) && vehicle === '24'
+                const isHanoiHueCabinFare = isHanoiHueBookingRoute && vehicle === '24';
+                const isHanoiDaNangCabinFare = isHanoiDaNangBookingRoute && vehicle === '24';
+                const isHanoiNgheAnCabinFare = isHanoiNgheAnBookingRoute && vehicle === '24';
+                fareTag.classList.toggle('is-dual-cabin', isHanoiNgheAnCabinFare || isHanoiHueCabinFare || isHanoiDaNangCabinFare);
+                fareTag.innerHTML = (isHanoiHueCabinFare || isHanoiDaNangCabinFare)
+                    ? '<span><strong>Cabin Đơn</strong><b>750.000 đ</b></span><span><strong>Cabin Đôi</strong><b>1.250.000 đ</b></span>'
+                    : isHanoiNgheAnCabinFare
+                    ? '<span><strong>Cabin Đơn</strong><b>430.000 đ</b></span><span><strong>Cabin Đôi</strong><b>700.000 đ</b></span>'
+                    : (isHueHanoiBookingRoute || isHueNinhBinhBookingRoute || isDaNangHanoiBookingRoute || isDaNangNinhBinhBookingRoute) && vehicle === '24'
                     ? '<strong>Cabin Đơn / Cabin Đôi</strong><b>750.000đ / 1.250.000đ</b>'
                     : (isNgheAnDaNangBookingRoute || isDaNangNgheAnBookingRoute) && vehicle === '24'
                     ? '<strong>Cabin Đơn / Cabin Đôi</strong><b>650.000đ / 1.100.000đ</b>'
-                    : isNgheAnHanoiBookingRoute && vehicle === '24'
-                    ? '<strong>Cabin Đơn / Cabin Đôi</strong><b>430.000đ / 700.000đ</b>'
                     : `<strong>${vehicle.startsWith('34') ? 'Giường Đơn' : 'Cabin Đơn'}</strong><b>${fare}</b>`;
                 title.append(timeButton);
                 if (pastBadge) title.append(pastBadge);

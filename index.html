@@ -931,8 +931,8 @@
     </script>
     <script>
         document.querySelectorAll('.trip-dashboard__table tbody tr').forEach((row) => {
-            const routeText = row.cells[0]?.textContent || '';
-            const [from, to] = routeText.split(String.fromCharCode(8594)).map((part) => part.trim());
+            const from = row.querySelector('.route-origin')?.textContent.trim();
+            const to = row.querySelector('.route-destination')?.textContent.trim();
             const link = row.querySelector('.trip-dashboard__price-button');
             if (!from || !to || !link) return;
             const today = new Date();

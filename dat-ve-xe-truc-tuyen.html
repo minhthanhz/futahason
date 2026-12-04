@@ -435,11 +435,11 @@
                     button.className = 'booking-route-card__book';
                     button.textContent = 'Đặt Vé';
                     button.addEventListener('click', () => {
-                        updateLocationPicker(originPicker, getFrom(route));
-                        syncDestinationOptions();
-                        updateLocationPicker(destinationPicker, getTo(route));
-                        message.textContent = '';
-                        form.requestSubmit();
+                        const result = new URL('./ket-qua.html', window.location.href);
+                        result.searchParams.set('from', getFrom(route));
+                        result.searchParams.set('to', getTo(route));
+                        result.searchParams.set('date', date.value || dateKey(today));
+                        window.location.assign(result.href);
                     });
                     row.append(copy, button);
                     return row;

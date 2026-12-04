@@ -929,5 +929,20 @@
         updateDockVisibility();
     })();
     </script>
+    <script>
+        document.querySelectorAll('.trip-dashboard__table tbody tr').forEach((row) => {
+            const routeText = row.cells[0]?.textContent || '';
+            const [from, to] = routeText.split(String.fromCharCode(8594)).map((part) => part.trim());
+            const link = row.querySelector('.trip-dashboard__price-button');
+            if (!from || !to || !link) return;
+            const today = new Date();
+            const date = [today.getFullYear(), String(today.getMonth() + 1).padStart(2, '0'), String(today.getDate()).padStart(2, '0')].join('-');
+            const resultsUrl = new URL('./ket-qua.html', window.location.href);
+            resultsUrl.searchParams.set('from', from);
+            resultsUrl.searchParams.set('to', to);
+            resultsUrl.searchParams.set('date', date);
+            link.href = resultsUrl.href;
+        });
+    </script>
 </body>
 </html>
